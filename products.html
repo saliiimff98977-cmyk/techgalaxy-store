@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>المنتجات - TechGalaxy</title>
+ <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* تحسينات صغيرة خاصة بصفحة المنتجات (يمكن نقلها إلى style.css) */
+    .products-page { padding: 40px 6%; }
+    .products-page h2 { font-family: 'Orbitron', sans-serif; color: var(--main-color); margin-bottom: 20px; text-align: center; }
+    .filters { display:flex; gap:12px; justify-content:center; margin-bottom:24px; flex-wrap:wrap; }
+    .filter-btn { background:var(--bg-light); color:var(--text-color); padding:8px 14px; border-radius:8px; border:none; cursor:pointer; }
+    .filter-btn.active { box-shadow:0 0 14px rgba(0,188,212,0.12); border:1px solid rgba(0,188,212,0.15); }
+    .product-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+    .product-card { background:var(--bg-light); padding:14px; border-radius:10px; text-align:center; transition:0.25s; }
+    .product-card img { width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+    .price { color:var(--main-color); font-weight:700; margin:8px 0; }
+    .small { color:var(--gray); font-size:0.95rem; margin-bottom:8px; }
+    .add-btn { background:var(--main-color); color:#fff; padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }
+    .toast { position:fixed; left:50%; transform:translateX(-50%); bottom:30px; background:#0b0b0b; color:#fff; padding:10px 18px; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,0.6); display:none; z-index:9999; }
+  </style>
+</head>
+<body>
+
+  <!-- Header (استبدل برأسك الموجود) -->
+  <header class="navbar">
+    <div class="logo">🪐 TechGalaxy</div>
+    <nav>
+   <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="products.html">المنتجات</a></li>
+        <li><a href="cart.html">السلة</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="contact.html" class="active">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="products-page">
+    <h2>منتجاتنا</h2>
+
+    <!-- فلتر بسيط -->
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="laptops">لابتوبات</button>
+      <button class="filter-btn" data-filter="accessories">ملحقات</button>
+      <button class="filter-btn" data-filter="components">مكونات</button>
+     <button class="filter-btn" data-filter="monitors">الشاشات</button>
+    </div>
+
+    <!-- شبكة المنتجات -->
+    <div class="product-grid" id="productGrid">
+      <!-- البطاقات تُملأ ديناميكيًا من ملف ثابت مُضمن (أسفل) -->
+    </div>
+  </main>
+
+  <div class="toast" id="toast">تمت الإضافة للسلة</div>
+
+  <script src="js/cart.js"></script>
+<script>
+/* ===========================
+   🛒 بيانات المنتجات
+=========================== */
+const PRODUCTS = [
+  {
+    id: 'p1',
+    category: 'monitors',
+    title: 'DELL P24',
+    desc: '  شاشة DELL P2425HE مقاس 24 بوصة FHD، بتقنية IPS وتحديث 100 هرتز واستجابة 5 ملّي ثانية. تدعم ألوان دقيقة sRGB، وتضم منافذ USB-C (90 واط) وHDMI وDisplayPort، مناسبة للعمل والدراسة. ',
+    price: 83.762,
+    img: [
+      'images/products/الشاشات/DELL 24/1.png',
+      'images/products/الشاشات/DELL 24/2.png',
+      'images/products/الشاشات/DELL 24/3.png',
+      'images/products/الشاشات/DELL 24/4.png',
+    ]
+  },
+  {
+    id: 'p2',
+    category: 'monitors',
+    title: 'GAMEON',
+    desc: 'شاشة GAMEON GOES27FHD120IPS مقاس 27 بوصة FHD، IPS، مع تحديث 120 هرتز واستجابة 0.5 ملّي ثانية.تدعم FreeSync/Adaptive-Sync ومتوافقة مع Xbox Series X|S وPS5، مناسبة للألعاب بسرعة ودقة عالية.',
+    price: 37.588,
+    img: [
+      'images/products/الشاشات/GAMEON/1.png',
+      'images/products/الشاشات/GAMEON/2.png',
+      'images/products/الشاشات/GAMEON/3.png',
+      'images/products/الشاشات/GAMEON/4.png',
+
+    ]
+  },
+  {
+    id: 'p3',
+    category: 'laptops',
+    title: 'Acer ANV16',
+    desc: ' لابتوب Acer Nitro V 16 (ANV16-71-70F7) بشاشة 16 بوصة WUXGA IPS، مع معالج Intel Core i7-14650HX، 16GB رام، 512GB SSD، وكرت شاشة RTX 4060 8GB.',
+    price: 391.589,
+    img: [
+      'images/products/لابتوبات/Acer ANV16/1.png',
+      'images/products/لابتوبات/Acer ANV16/2.png',
+      'images/products/لابتوبات/Acer ANV16/3.png',
+      'images/products/لابتوبات/Acer ANV16/4.png',
+    ]
+  },
+  {
+    id: 'p4',
+    category: 'laptops',
+    title: 'ASUS TUF Gaming F16',
+    desc: 'لابتوب ASUS TUF Gaming F16 (FX608JMR) بشاشة 16" WUXGA IPS 165Hz، دقة 1920×1200، مع معالج Intel i7-14650HX، 32GB رام، 1TB SSD، وكرت شاشة RTX 5060 8GB.',
+    price: 549.586,
+    img: [
+         'images/products/لابتوبات/ASUS TUF Gaming F16/1.png',
+         'images/products/لابتوبات/ASUS TUF Gaming F16/2.png',
+         'images/products/لابتوبات/ASUS TUF Gaming F16/3.png',
+
+    ]
+  },
+  {
+    id: 'p5',
+    category: 'laptops',
+    title: 'Lenovo Legion Pro 7',
+    desc: 'لابتوب Lenovo Legion Pro 7 16IAX10H بشاشة 16" WQXGA OLED 240Hz بدقة 2560×1600، ألوان 100% DCI-P3، وميزات Dolby Vision وG-SYNC.مزود بمعالج Intel Core Ultra 9 275HX، 32GB رام DDR5، 2TB SSD، وكرت شاشة RTX 5070 Ti 12GB.',
+    price:  1073,
+    img: [
+         'images/products/لابتوبات/Lenovo Legion Pro 7/1.png',
+         'images/products/لابتوبات/Lenovo Legion Pro 7/2.png',
+         'images/products/لابتوبات/Lenovo Legion Pro 7/3.png',
+         'images/products/لابتوبات/Lenovo Legion Pro 7/4.png',
+    ]
+  },
+  {
+    id: 'p6',
+    category: 'components',
+    title: 'G.SKILL Trident Z5',
+    desc: 'ذواكر G.SKILL Trident Z5 RGB بسعة 64GB (2×32GB) DDR5، سرعة 6000MT/s، زمن استجابة CL30-40-40-96، جهد 1.40V، ودعم Intel XMP 3.0.',
+    price: 158.279,
+    img: [
+          'images/products/مكونات/G.SKILL Trident Z5/1.png',
+          'images/products/مكونات/G.SKILL Trident Z5/2.png',
+          'images/products/مكونات/G.SKILL Trident Z5/3.png',
+
+    ]
+  },
+   
+  {
+    id: 'p7',
+    category: 'components',
+    title: 'HIKSEMI Elite 7S',
+    desc: 'هارد خارجي HIKSEMI Elite 7S بسعة 2TB، NVMe، واجهة USB 3.2 Gen2x2 Type-C، سرعة تصل إلى 2000MB/s، مقاوم للماء IPX7 وسقوط حتى 1.5 متر، يدعم Windows، Mac، Linux، Android وiOS.',
+    price: 57.482,
+    img: [
+          'images/products/مكونات/HIKSEMI Elite 7S/1.png',
+          'images/products/مكونات/HIKSEMI Elite 7S/2.png',
+          'images/products/مكونات/HIKSEMI Elite 7S/3.png',
+
+    ]
+  },
+   
+  {
+    id: 'p8',
+    category: 'components',
+    title: 'Kingston NV3',
+    desc: 'هارد داخلي Kingston NV3 PCIe 4.0 NVMe SSD بسعة 2TB، بسرعة 6000MB/s قراءة و5000MB/s كتابة، بتقنية 3D NAND وواجهة PCIe 4.0 x4.',
+    price: 52.221,
+    img: [
+          'images/products/مكونات/Kingston NV3/1.png',
+          'images/products/مكونات/Kingston NV3/2.png',
+          'images/products/مكونات/Kingston NV3/3.png',
+
+    ]
+  },
+
+   {
+    id: 'p9',
+    category: 'components',
+    title: 'MSI GeForce',
+    desc: 'كرت شاشة MSI GeForce RTX 5090 Gaming Trio OC بسعة 32GB GDDR7 وواجهة 512-Bit، مع تردد Boost 2482 MHz وسرعة ذاكرة 28 Gbps و21760 CUDA Cores.',
+    price: 1359.988,
+    img: [
+          'images/products/مكونات/MSI GeForce/1.png',
+          'images/products/مكونات/MSI GeForce/2.png',
+          'images/products/مكونات/MSI GeForce/3.png',
+          'images/products/مكونات/MSI GeForce/4.png',
+          'images/products/مكونات/MSI GeForce/5.png',
+
+    ]
+  },
+  
+   {
+    id: 'p10',
+    category: 'accessories',
+    title: 'Keychron V6',
+    desc: 'يدعم الاتصال Bluetooth، 2.4GHz، وسلكي، ويأتي بتخطيط إنجليزي-عربي، وأزرار PBT عالية الجودة، مناسب للاستخدام الاحترافي والكتابة المريحة.',
+    price: 46.069,
+    img: [
+         'images/products/ملحقات/Keychron V6/1.png',
+         'images/products/ملحقات/Keychron V6/2.png',
+         'images/products/ملحقات/Keychron V6/3.png',
+         'images/products/ملحقات/Keychron V6/4.png',
+
+    ]
+  },
+     {
+    id: 'p11',
+    category: 'accessories',
+    title: 'Logitech MX',
+    desc: 'الكيبورد يتميز بمفاتيح Scissor مريحة ودقيقة، والفأرة بدقة 8000 DPI مع مستشعر Darkfield وتقنية MagSpeed، مثالي للعمل الاحترافي والإنتاجية العالية.',
+    price:  72.245,
+    img: [
+         'images/products/ملحقات/Logitech MX/1.png',
+         'images/products/ملحقات/Logitech MX/2.png',
+         'images/products/ملحقات/Logitech MX/3.png',
+         'images/products/ملحقات/Logitech MX/4.png',
+
+    ]
+  },
+
+     {
+    id: 'p12',
+    category: 'accessories',
+    title: 'Xiaomi Desktop Speaker',
+    desc: 'سماعة Xiaomi Desktop Speaker بتصميم أنيق واتصال USB-A، USB-C، وAUX IN، مع كابل مدمج للصوت والطاقة واتصال لاسلكي منخفض التأخير.',
+    price:  14.240,
+    img: [
+         'images/products/ملحقات/Xiaomi Desktop Speaker/1.png',
+         'images/products/ملحقات/Xiaomi Desktop Speaker/2.png',
+         'images/products/ملحقات/Xiaomi Desktop Speaker/3.png',
+         'images/products/ملحقات/Xiaomi Desktop Speaker/4.png',
+
+    ]
+  },
+];
+
+/* ===========================
+   🎨 عرض المنتجات في الصفحة
+=========================== */
+const grid = document.getElementById('productGrid');
+const currentIndexes = {}; // لتتبع الصورة الحالية لكل منتج
+
+function renderProducts(list) {
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" data-category="${p.category}">
+      <div class="image-slider">
+        <img src="${p.img[0]}" alt="${p.title}" class="product-img" id="img-${p.id}">
+        <button class="slide-btn left" onclick="prevImage('${p.id}')">&#10094;</button>
+        <button class="slide-btn right" onclick="nextImage('${p.id}')">&#10095;</button>
+      </div>
+      <h3>${p.title}</h3>
+      <div class="small">${p.desc}</div>
+      <div class="price">${p.price} ر.ع</div>
+      <button class="add-btn" data-id="${p.id}">أضف للسلة</button>
+    </div>
+  `).join('');
+
+  // تفعيل أزرار "أضف للسلة"
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = e.currentTarget.dataset.id;
+      const product = PRODUCTS.find(x => x.id === id);
+      addToCart(product, 1);
+      showToast('✅ تمت إضافة المنتج إلى السلة');
+    });
+  });
+}
+
+/* ===========================
+   🔁 التحكم في السلايدر
+=========================== */
+function nextImage(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  if (!currentIndexes[id]) currentIndexes[id] = 0;
+  currentIndexes[id] = (currentIndexes[id] + 1) % product.img.length;
+  document.getElementById(`img-${id}`).src = product.img[currentIndexes[id]];
+}
+
+function prevImage(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  if (!currentIndexes[id]) currentIndexes[id] = 0;
+  currentIndexes[id] = (currentIndexes[id] - 1 + product.img.length) % product.img.length;
+  document.getElementById(`img-${id}`).src = product.img[currentIndexes[id]];
+}
+
+/* ===========================
+   🧩 نظام الفلترة
+=========================== */
+document.getElementById('filters').addEventListener('click', (e) => {
+  if (!e.target.matches('.filter-btn')) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  const f = e.target.dataset.filter;
+  renderProducts(f === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === f));
+});
+
+/* ===========================
+   🔔 نظام الإشعارات (Toast)
+=========================== */
+function showToast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.style.display = 'block';
+  t.style.opacity = '1';
+  setTimeout(() => {
+    t.style.opacity = '0';
+    setTimeout(() => t.style.display = 'none', 300);
+  }, 1400);
+}
+
+/* ===========================
+   🚀 تحميل الصفحة الأولى
+=========================== */
+renderProducts(PRODUCTS);
+</script>
+
+</body>
+</html>

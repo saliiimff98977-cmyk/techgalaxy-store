@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>السلة - TechGalaxy</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+  <style>
+    .cart-page {
+      padding: 40px 6%;
+      color: var(--text-color);
+    }
+    .cart-page h2 {
+      text-align: center;
+      color: var(--main-color);
+      margin-bottom: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+    th, td {
+      padding: 14px 10px;
+      text-align: center;
+    }
+    th {
+      background: rgba(255,255,255,0.08);
+      color: var(--main-color);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    td {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    img {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .qty-input {
+      width: 60px;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: #fff;
+      text-align: center;
+    }
+    .remove-btn {
+      background: transparent;
+      color: #ff4d4d;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .total-box {
+      text-align: left;
+      font-size: 1.2rem;
+      color: #eee;
+    }
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .btn {
+      background: var(--main-color);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      opacity: 0.85;
+    }
+    .empty {
+      text-align: center;
+      color: #aaa;
+      margin-top: 60px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">🪐 TechGalaxy</div>
+    <nav>
+     <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="products.html">المنتجات</a></li>
+        <li><a href="cart.html">السلة</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="contact.html" class="active">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cart-page">
+    <h2>سلة المشتريات</h2>
+
+    <div id="cartContainer"></div>
+
+    <div class="btns" id="cartActions" style="display:none;">
+      <button class="btn" id="clearCartBtn">إفراغ السلة</button>
+      <button class="btn" id="clearCartBtn"><a href="checkout.html">إتمام الشراء</a></button>
+    </div>
+  </main>
+
+  <script src="js/cart.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartContainer');
+      const actions = document.getElementById('cartActions');
+
+      if (!cart.length) {
+        container.innerHTML = '<div class="empty">السلة فارغة حالياً 🛒</div>';
+        actions.style.display = 'none';
+        return;
+      }
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>الاسم</th>
+              <th>السعر</th>
+              <th>الكمية</th>
+              <th>الإجمالي</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      cart.forEach(item => {
+        html += `
+          <tr>
+            <td>${item.title}</td>
+            <td>${item.price} ر.ع</td>
+            <td><input type="number" class="qty-input" value="${item.qty}" data-id="${item.id}" min="1"></td>
+            <td>${(item.price * item.qty).toFixed(2)} ر.ع</td>
+            <td><button class="remove-btn" data-id="${item.id}">✕</button></td>
+          </tr>
+        `;
+      });
+
+      html += `
+          </tbody>
+        </table>
+        <div class="total-box">
+          الإجمالي الكلي: <strong>${getCartTotal().toFixed(2)} ر.ع</strong>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      actions.style.display = 'flex';
+
+      // أحداث التفاعل
+      document.querySelectorAll('.qty-input').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const id = e.target.dataset.id;
+          const val = parseInt(e.target.value) || 1;
+          updateQuantity(id, val);
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          removeFromCart(e.target.dataset.id);
+          renderCart();
+        });
+      });
+    }
+
+    // أزرار الإفراغ والإتمام
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      if (confirm('هل أنت متأكد من حذف جميع المنتجات؟')) {
+        clearCart();
+        renderCart();
+      }
+    });
+
+   
+
+    // أول تحميل
+    renderCart();
+  </script>
+</body>
+</html>

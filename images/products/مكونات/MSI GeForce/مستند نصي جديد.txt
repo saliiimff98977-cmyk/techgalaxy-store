@@ -1,0 +1,18 @@
+
+MSI GeForce RTX 5090 Gaming Trio OC Graphics Card, 32GB GDDR7 512-Bit Memory, 2482 MHz Boost Clock, 28 Gbps Memory Speed, 21760 CUDA Cores, PCI Express Gen 5 | 912-V530-024
+Model: GeForce RTX 5090 Gaming Trio OC SKU: 230942
+Offer
+Powered by the NVIDIA Blackwell architecture and DLSS 4
+Core Clocks: Extreme Performance: 2497 MHz (MSI Center), Boost: 2482 MHz (GAMING & SILENT Mode)
+TRI FROZR 4 Thermal Design: Upgraded fans, airflow control, and thermal design deliver superior cooling and quieter operation.
+STORMFORCE Fan: Seven fan blades, claw texturing, and a circular arc are designed for optimal airflow with minimal noise.
+Nickel-plated Copper Baseplate: Heat from the GPU and memory is swiftly captured by a nickel-plated copper baseplate and transferred.
+Core Pipes feature a square design to maximize contact with the GPU baseplate for optimal thermal management.
+Metal Backplate: A reinforcing metal backplate with airflow vents and thermal pads enhances cooling.
+Wave Curved 4.0: Precision-engineered wave edges with a high-low fin design enhance airflow and reduce turbulence.
+Air Antegrade Fin 2.0: The fins feature a V-shaped cutout and a high-low design at the airflow passthrough to optimize flow efficiency.
+Dual BIOS gives you the choice to prioritize for full performance in GAMING mode or low noise in SILENT mode.
+
+
+
+OMR 1,359.988

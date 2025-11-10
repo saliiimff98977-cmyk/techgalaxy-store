@@ -1,0 +1,90 @@
+/* ✅ الإعداد الأساسي */
+* {
+  box-sizing: border-box;
+}
+
+/* للهواتف أقل من 768px */
+@media (max-width: 768px) {
+
+  body {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  /* الشعار والقائمة */
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .navbar nav a {
+    display: inline-block;
+    margin: 5px;
+    font-size: 14px;
+  }
+
+  /* الصفحة الرئيسية */
+  .hero, .products-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .product {
+    width: 90%;
+    margin: 10px auto;
+  }
+
+  /* صفحة السلة */
+  .cart-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cart-items, .cart-summary {
+    width: 100%;
+  }
+
+  /* صفحة الدفع */
+  .checkout-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .checkout-section, .checkout-summary {
+    width: 100%;
+  }
+
+  .confirm-btn {
+    width: 100%;
+  }
+
+  /* صفحة تواصل معنا */
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* صفحة من نحن */
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* للأجهزة الصغيرة جدًا (أقل من 480px) */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 20px;
+  }
+
+  button, .confirm-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .navbar nav a {
+    font-size: 13px;
+  }
+}

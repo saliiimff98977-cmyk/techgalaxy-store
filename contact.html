@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>اتصل بنا - TechGalaxy</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+  <style>
+    .contact-page {
+      padding: 50px 10%;
+      text-align: center;
+      color: var(--text-color);
+      animation: fadeIn 1s ease-in-out;
+    }
+    .contact-page h2 {
+      color: var(--main-color);
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-light);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 6px;
+      color: #ccc;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #fff;
+      resize: none;
+    }
+    .contact-form button {
+      background: var(--main-color);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      opacity: 0.9;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">🪐 TechGalaxy</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="products.html">المنتجات</a></li>
+        <li><a href="cart.html">السلة</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="contact.html" class="active">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <h2>تواصل معنا</h2>
+    <p>نسعد بتواصلك معنا لأي استفسار أو اقتراح! 💬</p>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <label for="name">الاسم الكامل</label>
+      <input type="text" id="name" required />
+
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" required />
+
+      <label for="message">الرسالة</label>
+      <textarea id="message" rows="5" required></textarea>
+
+      <button type="submit">إرسال</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 TechGalaxy. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('تم إرسال رسالتك بنجاح ✅');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

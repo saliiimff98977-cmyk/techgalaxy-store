@@ -1,0 +1,363 @@
+body {
+  background-color: #0a0a0a; /* خلفية رمادية داكنة ثابتة */
+  color: #fff;
+  overflow-x: hidden;
+}
+
+
+/* ========== القواعد العامة ========== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --main-color: #00bcd4;       /* لمسة مضيئة زرقاء */
+    --bg-dark: #0e0e0e;          /* خلفية داكنة رئيسية */
+    --bg-light: #1c1c1c;         /* لون ثانوي رمادي غامق */
+    --text-color: #ffffff;       /* النصوص */
+    --gray: #bfbfbf;             /* رمادي ناعم */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+
+/* ========== الشريط العلوي ========== */
+header {
+    background: var(--bg-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    color: var(--main-color);
+    letter-spacing: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--main-color);
+}
+
+/* ========== القسم الرئيسي (Hero) ========== */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(180deg, #101010, #181818);
+    background-image: radial-gradient(circle at top, rgba(0,188,212,0.1), transparent);
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.hero h1 span {
+    color: var(--main-color);
+}
+
+.hero p {
+    margin: 15px 0 25px;
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+.btn {
+    background: var(--main-color);
+    color: var(--text-color);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #03e9f4;
+    box-shadow: 0 0 10px var(--main-color);
+}
+
+/* ========== المنتجات المميزة ========== */
+.featured {
+    padding: 60px 80px;
+    text-align: center;
+}
+
+.featured h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 40px;
+    color: var(--main-color);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background: var(--bg-light);
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.4s;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(0,188,212,0.3);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.product-card p {
+    color: var(--gray);
+    margin-bottom: 12px;
+}
+
+.product-card button {
+    background: var(--main-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: #03e9f4;
+}
+
+/* ========== قسم من نحن ========== */
+.about {
+    padding: 60px 100px;
+    text-align: center;
+    background: linear-gradient(180deg, #111, #171717);
+}
+
+.about h2 {
+    color: var(--main-color);
+    margin-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.about p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* ========== التذييل ========== */
+footer {
+    background: #0c0c0c;
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 0.9rem;
+    border-top: 1px solid #1c1c1c;
+}
+body {
+  opacity: 0;
+  animation: fadeIn 1.2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+button, a {
+  transition: all 0.3s ease;
+}
+
+button:hover, a:hover {
+  color: #000000;
+  text-shadow: 0 0 8px #00d8d5, 0 0 15px #0ae1cf;
+  transform: scale(1.05);
+}
+.product {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 255, 229, 0.2);
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.cursor-trail {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #00ffe5;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: lighten;
+  opacity: 0.6;
+  transform: translate(-50%, -50%);
+  transition: all 0.05s linear;
+}
+
+
+.preloader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+.preloader.fade-out {
+  opacity: 0; visibility: hidden;
+}
+
+.loader-circle {
+  width: 60px; height: 60px;
+  border: 3px solid #00ffe5;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+.ripple {
+  position: absolute;
+  background: rgba(0, 255, 229, 0.6);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleEffect 0.5s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+.image-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.image-slider img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.slide-btn:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.slide-btn.left { left: 8px; }
+.slide-btn.right { right: 8px; }
+
+
+
+
+/* الحاوية التي تحتوي الصورة */
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+/* معالجة الصور لتكون متناسقة تمامًا */
+.product-card img {
+  width: 100%;
+  height: 230px;              /* يمكنك تغييرها حسب التصميم */
+  object-fit: contain;        /* جرب contain أو cover حسب رغبتك */
+  background-color: #f5f5f5;  /* خلفية خفيفة للمساحات الفارغة */
+  border-bottom: 1px solid #ddd;
+  padding: 5px;
+}
+
+
+.product-card img {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
