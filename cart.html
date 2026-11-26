@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>السلة - TechGalaxy</title>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/animations.css">
   <style>
     .cart-page {
       padding: 40px 6%;
@@ -16,6 +15,7 @@
       color: var(--main-color);
       margin-bottom: 30px;
     }
+    #cartContainer { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -74,6 +74,7 @@
       cursor: pointer;
       transition: 0.3s;
     }
+    .btn { text-decoration: none; }
     .btn:hover {
       opacity: 0.85;
     }
@@ -94,9 +95,9 @@
      <ul>
         <li><a href="index.html">الرئيسية</a></li>
         <li><a href="products.html">المنتجات</a></li>
-        <li><a href="cart.html">السلة</a></li>
+        <li><a href="cart.html" class="active" aria-current="page">السلة</a></li>
         <li><a href="about.html">من نحن</a></li>
-        <li><a href="contact.html" class="active">اتصل بنا</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
       </ul>
     </nav>
   </header>
@@ -108,7 +109,7 @@
 
     <div class="btns" id="cartActions" style="display:none;">
       <button class="btn" id="clearCartBtn">إفراغ السلة</button>
-      <button class="btn" id="clearCartBtn"><a href="checkout.html">إتمام الشراء</a></button>
+      <a class="btn" href="checkout.html">مراجعة الطلب</a>
     </div>
   </main>
 
@@ -125,42 +126,47 @@
         return;
       }
 
-      let html = `
+      container.innerHTML = `
         <table>
           <thead>
             <tr>
-              <th>المنتج</th>
-              <th>الاسم</th>
-              <th>السعر</th>
-              <th>الكمية</th>
-              <th>الإجمالي</th>
-              <th>حذف</th>
+              <th scope="col">المنتج</th>
+              <th scope="col">السعر</th>
+              <th scope="col">الكمية</th>
+              <th scope="col">الإجمالي</th>
+              <th scope="col">حذف</th>
             </tr>
           </thead>
-          <tbody>
-      `;
-
-      cart.forEach(item => {
-        html += `
-          <tr>
-            <td>${item.title}</td>
-            <td>${item.price} ر.ع</td>
-            <td><input type="number" class="qty-input" value="${item.qty}" data-id="${item.id}" min="1"></td>
-            <td>${(item.price * item.qty).toFixed(2)} ر.ع</td>
-            <td><button class="remove-btn" data-id="${item.id}">✕</button></td>
-          </tr>
-        `;
-      });
-
-      html += `
-          </tbody>
+          <tbody></tbody>
         </table>
-        <div class="total-box">
-          الإجمالي الكلي: <strong>${getCartTotal().toFixed(2)} ر.ع</strong>
-        </div>
+        <div class="total-box">الإجمالي الكلي: <strong></strong></div>
       `;
 
-      container.innerHTML = html;
+      const table = container.querySelector('tbody');
+      cart.forEach(item => {
+        const row = table.insertRow();
+        row.insertCell().textContent = item.title;
+        row.insertCell().textContent = formatMoney(item.price);
+
+        const quantity = document.createElement('input');
+        quantity.type = 'number';
+        quantity.className = 'qty-input';
+        quantity.min = '1';
+        quantity.value = item.qty;
+        quantity.dataset.id = item.id;
+        quantity.setAttribute('aria-label', `كمية ${item.title}`);
+        row.insertCell().append(quantity);
+        row.insertCell().textContent = formatMoney(item.price * item.qty);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'remove-btn';
+        remove.dataset.id = item.id;
+        remove.textContent = '✕';
+        remove.setAttribute('aria-label', `حذف ${item.title}`);
+        row.insertCell().append(remove);
+      });
+      container.querySelector('.total-box strong').textContent = formatMoney(getCartTotal());
       actions.style.display = 'flex';
 
       // أحداث التفاعل

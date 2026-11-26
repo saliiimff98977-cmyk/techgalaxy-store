@@ -7,10 +7,12 @@ const CART_KEY = 'techgalaxy_cart_v1';
 
 function getCart() {
   try {
-    const raw = localStorage.getItem(CART_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch (e) {
-    console.error('خطأ في قراءة السلة', e);
+    const items = JSON.parse(localStorage.getItem(CART_KEY));
+    if (!Array.isArray(items)) return [];
+    return items.filter(item => item && typeof item.id === 'string' && typeof item.title === 'string'
+      && Number.isFinite(item.price) && item.price >= 0
+      && Number.isSafeInteger(item.qty) && item.qty > 0);
+  } catch {
     return [];
   }
 }
@@ -58,9 +60,11 @@ function clearCart() {
 
 function getCartTotal() {
   const cart = getCart();
-  let total = 0;
-  cart.forEach(i => total += (i.price * i.qty));
-  return total;
+  return cart.reduce((total, item) => total + Math.round(item.price * 1000) * item.qty, 0) / 1000;
+}
+
+function formatMoney(amount) {
+  return `${amount.toFixed(3)} ر.ع`;
 }
 
 /* تحديث عداد السلة في الشريط العلوي إن وُجد عنصر #cartCount */

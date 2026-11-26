@@ -1,35 +1,24 @@
-// ✅ js/checkout.js
-// ربط السلة بصفحة الدفع
+document.addEventListener('DOMContentLoaded', () => {
+  const summary = document.getElementById('order-summary');
+  const total = document.getElementById('order-total');
+  const cart = getCart();
 
-document.addEventListener("DOMContentLoaded", () => {
-  const summaryContainer = document.getElementById("order-summary");
-  const totalEl = document.getElementById("order-total");
-
-  if (!summaryContainer || !totalEl) return;
-
-  // نحصل على محتوى السلة من localStorage
-  const cart = JSON.parse(localStorage.getItem("techgalaxy_cart_v1")) || [];
-
-  if (cart.length === 0) {
-    summaryContainer.innerHTML = `<p style="text-align:center; opacity:0.7;">🛒 لا توجد منتجات في السلة.</p>`;
-    totalEl.textContent = "0 ر.ع";
-    return;
+  if (!cart.length) {
+    const message = document.createElement('p');
+    message.textContent = '🛒 لا توجد منتجات في السلة.';
+    summary.append(message);
   }
 
-  // نبني عناصر ملخص الطلب ديناميكياً
-  let total = 0;
-  summaryContainer.innerHTML = "";
+  for (const item of cart) {
+    const row = document.createElement('div');
+    row.className = 'summary-item';
+    const title = document.createElement('span');
+    title.textContent = `${item.title} × ${item.qty}`;
+    const price = document.createElement('span');
+    price.textContent = formatMoney(item.price * item.qty);
+    row.append(title, price);
+    summary.append(row);
+  }
 
-  cart.forEach(item => {
-    const itemRow = document.createElement("div");
-    itemRow.classList.add("summary-item");
-    itemRow.innerHTML = `
-      <span>${item.title} × ${item.qty}</span>
-      <span>${(item.price * item.qty).toFixed(2)} ر.ع</span>
-    `;
-    summaryContainer.appendChild(itemRow);
-    total += item.price * item.qty;
-  });
-
-  totalEl.textContent = `${total.toFixed(2)} ر.ع`;
+  total.textContent = formatMoney(getCartTotal());
 });

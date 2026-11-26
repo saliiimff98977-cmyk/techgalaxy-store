@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/checkout.css">
 
   <!-- أيقونة الموقع -->
-  <link rel="icon" href="assets/icon.png">
+  <link rel="icon" href="images/logo.png">
 </head>
 
 <body class="animated-bg">
@@ -35,44 +35,10 @@
 
     <div class="checkout-grid">
 
-      <!-- 🧾 معلومات الشحن والدفع -->
-      <section class="form-section">
-        <h3>معلومات الشحن</h3>
-
-        <form id="checkout-form">
-
-          <label>الاسم الكامل:</label>
-          <input type="text" placeholder="أدخل اسمك الكامل" required>
-
-          <label>العنوان:</label>
-          <input type="text" placeholder="مثال: شارع السلطان قابوس - بناية رقم 12" required>
-
-          <label>المدينة:</label>
-          <input type="text" placeholder="أدخل المدينة" required>
-
-          <label>رقم الهاتف:</label>
-          <input type="tel" placeholder="9XXXXXXXX" required>
-
-          <label>البريد الإلكتروني:</label>
-          <input type="email" placeholder="example@email.com" required>
-
-          <h3 style="margin-top:30px;">معلومات الدفع</h3>
-
-          <label>رقم البطاقة:</label>
-          <input type="text" maxlength="19" placeholder="---- ---- ---- ----" required>
-
-          <div class="two-cols">
-            <div>
-              <label>تاريخ الانتهاء:</label>
-              <input type="text" placeholder="MM/YY" required>
-            </div>
-            <div>
-              <label>رمز CVV:</label>
-              <input type="text" maxlength="3" placeholder="***" required>
-            </div>
-          </div>
-
-        </form>
+      <section class="form-section" aria-labelledby="checkout-status">
+        <h3 id="checkout-status">معاينة الطلب</h3>
+        <p>راجع المنتجات والكميات في الملخص. تستعرض هذه النسخة التجريبية السلة، والدفع الإلكتروني غير متاح حاليًا.</p>
+        <a href="cart.html">تعديل السلة</a>
       </section>
 
       <!-- 💳 ملخص الطلب (ديناميكي من السلة) -->
@@ -84,10 +50,9 @@
 
         <div class="total">
           <span>الإجمالي:</span>
-          <span id="order-total">0 ر.ع</span>
+          <span id="order-total">0.000 ر.ع</span>
         </div>
 
-        <button class="confirm-btn" id="confirm-order-btn">تأكيد الطلب</button>
       </aside>
 
     </div>
@@ -101,6 +66,7 @@
   <!-- ملفات JS -->
   <script src="js/main.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/cart.js"></script>
   <script src="js/checkout.js"></script>
 </body>
 </html>

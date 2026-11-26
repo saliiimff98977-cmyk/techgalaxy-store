@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>اتصل بنا - TechGalaxy</title>
   <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/animations.css">
   <style>
     .contact-page {
       padding: 50px 10%;
@@ -71,14 +70,14 @@
         <li><a href="products.html">المنتجات</a></li>
         <li><a href="cart.html">السلة</a></li>
         <li><a href="about.html">من نحن</a></li>
-        <li><a href="contact.html" class="active">اتصل بنا</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">اتصل بنا</a></li>
       </ul>
     </nav>
   </header>
 
   <main class="contact-page">
     <h2>تواصل معنا</h2>
-    <p>نسعد بتواصلك معنا لأي استفسار أو اقتراح! 💬</p>
+    <p>هذا النموذج لمعاينة رسالة استفسار أو اقتراح. خدمة الإرسال غير مفعّلة حاليًا.</p>
 
     <form class="contact-form" onsubmit="handleSubmit(event)">
       <label for="name">الاسم الكامل</label>
@@ -90,7 +89,8 @@
       <label for="message">الرسالة</label>
       <textarea id="message" rows="5" required></textarea>
 
-      <button type="submit">إرسال</button>
+      <button type="submit">معاينة الرسالة</button>
+      <p id="contact-status" role="status"></p>
     </form>
   </main>
 
@@ -101,8 +101,7 @@
   <script>
     function handleSubmit(e) {
       e.preventDefault();
-      alert('تم إرسال رسالتك بنجاح ✅');
-      e.target.reset();
+      document.getElementById('contact-status').textContent = 'هذه معاينة محلية. خدمة إرسال الرسائل غير متاحة حاليًا.';
     }
   </script>
 </body>

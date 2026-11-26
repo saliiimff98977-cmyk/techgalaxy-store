@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>المنتجات - TechGalaxy</title>
  <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/animations.css">
   <style>
     /* تحسينات صغيرة خاصة بصفحة المنتجات (يمكن نقلها إلى style.css) */
     .products-page { padding: 40px 6%; }
@@ -30,10 +29,10 @@
     <nav>
    <ul>
         <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="products.html">المنتجات</a></li>
+        <li><a href="products.html" class="active" aria-current="page">المنتجات</a></li>
         <li><a href="cart.html">السلة</a></li>
         <li><a href="about.html">من نحن</a></li>
-        <li><a href="contact.html" class="active">اتصل بنا</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
       </ul>
     </nav>
   </header>
@@ -243,13 +242,13 @@ function renderProducts(list) {
   grid.innerHTML = list.map(p => `
     <div class="product-card" data-category="${p.category}">
       <div class="image-slider">
-        <img src="${p.img[0]}" alt="${p.title}" class="product-img" id="img-${p.id}">
+        <img src="${p.img[currentIndexes[p.id] ?? 0]}" alt="${p.title}" class="product-img" id="img-${p.id}">
         <button class="slide-btn left" onclick="prevImage('${p.id}')">&#10094;</button>
         <button class="slide-btn right" onclick="nextImage('${p.id}')">&#10095;</button>
       </div>
       <h3>${p.title}</h3>
       <div class="small">${p.desc}</div>
-      <div class="price">${p.price} ر.ع</div>
+      <div class="price">${formatMoney(p.price)}</div>
       <button class="add-btn" data-id="${p.id}">أضف للسلة</button>
     </div>
   `).join('');
